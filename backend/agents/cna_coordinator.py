@@ -10,13 +10,12 @@ from .anthropometric_evaluator import AnthropometricEvaluator
 from .biochemical_interpreter import BiochemicalInterpreter
 from .dietary_assessor import DietaryAssessor
 from .diagnostic_reporter import DiagnosticReporter
-from .image_recognizer import ImageRecognizer
 
 
 class CNA_Coordinator:
     """
     中央协调器 - 负责管理整个CNA评估流程
-    
+
     职责：
     - 接收和验证患者数据
     - 协调各专门智能体的工作
@@ -25,33 +24,29 @@ class CNA_Coordinator:
     - 触发最终报告生成
     - 提供数据追溯性管理
     """
-    
+
     def __init__(self, patient_data: Dict[str, Any], llm_config_coordinator: Dict, llm_config_analysis: Dict,
                  llm_config_reporter: Dict, image_data: Optional[Dict[str, Any]] = None,
-                 model_series: str = "gemini"):
+                 model_series: str = "deepseek"):
         """
         初始化CNA协调器
 
         Args:
             patient_data: 患者数据
-            llm_config_coordinator: 协调器模型配置（Gemini Flash Preview 或 DeepSeek Chat）
-            llm_config_analysis: 中间分析模型配置（Gemini Flash Standard 或 DeepSeek Chat）
-            llm_config_reporter: 报告生成模型配置（Gemini Flash Preview 或 DeepSeek Reasoner）
-            image_data: 可选的图像数据（包含images或file_paths）
-            model_series: 模型系列选择 ("gemini" 或 "deepseek")
+            llm_config_coordinator: 协调器模型配置（DeepSeek Chat）
+            llm_config_analysis: 中间分析模型配置（DeepSeek Chat）
+            llm_config_reporter: 报告生成模型配置（DeepSeek Reasoner）
+            image_data: 已弃用，保留参数以保持兼容
+            model_series: 模型系列选择（仅支持 "deepseek"）
         """
         self.patient_data = patient_data
-        self.image_data = image_data
-        self.image_recognition_results = None
         self.intermediate_results = {}
         self.data_trace = {}  # 数据追溯映射
         self.session_id = str(uuid.uuid4())
         self.start_time = datetime.now()
         self.model_series = model_series
 
-        # CNA_Coordinator使用协调器模型进行协调和管理任务
-        # Gemini: gemini-2.5-flash-preview-09-2025
-        # DeepSeek: deepseek-chat
+        # CNA_Coordinator使用 deepseek-chat 进行协调和管理任务
         self.llm_config = llm_config_coordinator
         self.agent = autogen.AssistantAgent(
             name="CNA_Coordinator",
@@ -77,24 +72,17 @@ class CNA_Coordinator:
             """
         )
 
-        # 初始化专门智能体 - 使用中间分析模型
-        # Gemini: gemini-2.5-flash
-        # DeepSeek: deepseek-chat
-        print(f"使用 {model_series.upper()} 系列模型初始化中间分析智能体", file=sys.stderr)
+        # 初始化专门智能体 - 使用 deepseek-chat
+        print(f"使用 DeepSeek 系列模型初始化中间分析智能体", file=sys.stderr)
         self.clinical_analyzer = ClinicalContextAnalyzer(llm_config=llm_config_analysis)
         self.anthropometric_evaluator = AnthropometricEvaluator(llm_config=llm_config_analysis)
         self.biochemical_interpreter = BiochemicalInterpreter(llm_config=llm_config_analysis)
         self.dietary_assessor = DietaryAssessor(llm_config=llm_config_analysis)
 
-        # 初始化报告生成智能体
-        # Gemini: gemini-2.5-flash-preview-09-2025
-        # DeepSeek: deepseek-reasoner
-        print(f"使用 {model_series.upper()} 系列模型初始化报告生成智能体", file=sys.stderr)
+        # 初始化报告生成智能体 - 使用 deepseek-reasoner
+        print(f"使用 DeepSeek Reasoner 初始化报告生成智能体", file=sys.stderr)
         self.diagnostic_reporter = DiagnosticReporter(llm_config=llm_config_reporter)
 
-        # 图像识别始终使用分析模型
-        self.image_recognizer = ImageRecognizer(llm_config=llm_config_analysis)
-        
         # 验证数据完整性
         self.validation_results = self._validate_data()
         
@@ -194,55 +182,6 @@ class CNA_Coordinator:
                     "session_id": self.session_id
                 }
             
-            # 步骤0: 图像识别（如果提供了图像数据）
-            if self.image_data:
-                image_trace_id = self._generate_trace_id("ImageRecognizer", "image_recognition")
-                self.image_recognition_results = self.image_recognizer.process(self.image_data)
-                self._add_trace_record(
-                    image_trace_id,
-                    "ImageRecognizer",
-                    {"image_count": len(self.image_data.get("images", self.image_data.get("file_paths", [])))},
-                    self.image_recognition_results
-                )
-                
-                # 如果图像识别成功，整合识别结果到患者数据中
-                if self.image_recognition_results.get("success", False):
-                    recognized_data = self.image_recognition_results.get("data", {})
-                    integrated_data = recognized_data.get("integrated_data", {})
-                    
-                    # 整合识别的数据到患者数据中
-                    if integrated_data:
-                        # 更新患者基本信息
-                        if "patient_info" not in self.patient_data:
-                            self.patient_data["patient_info"] = {}
-                        
-                        for key in ["height_cm", "weight_kg", "bmi"]:
-                            if key in integrated_data:
-                                self.patient_data["patient_info"][key] = integrated_data[key]
-                        
-                        # 整合诊断信息
-                        if "diagnoses" in integrated_data:
-                            if "diagnoses" not in self.patient_data:
-                                self.patient_data["diagnoses"] = []
-                            self.patient_data["diagnoses"].extend(integrated_data["diagnoses"])
-                        
-                        # 整合实验室结果
-                        if "lab_results" in integrated_data:
-                            if "lab_results" not in self.patient_data:
-                                self.patient_data["lab_results"] = {}
-                            self.patient_data["lab_results"].update(integrated_data["lab_results"])
-                        
-                        # 整合NRS2002评分
-                        if "NRS2002_score" in integrated_data:
-                            if "consultation_record" not in self.patient_data:
-                                self.patient_data["consultation_record"] = {}
-                            self.patient_data["consultation_record"]["NRS2002_score"] = integrated_data["NRS2002_score"]
-                
-                self.intermediate_results['image_recognition'] = {
-                    "data": self.image_recognition_results,
-                    "trace_id": image_trace_id
-                }
-            
             # 步骤1: 临床背景分析
             clinical_trace_id = self._generate_trace_id("Clinical_Context_Analyzer", "clinical_analysis")
             clinical_summary = self.clinical_analyzer.analyze(self.patient_data)
@@ -335,11 +274,7 @@ class CNA_Coordinator:
             
             # 收集所有依赖
             all_trace_ids = [clinical_trace_id, anthro_trace_id, biochem_trace_id, dietary_trace_id, conflict_trace_id]
-            
-            # 如果进行了图像识别，添加图像识别的trace_id
-            if self.image_data and 'image_recognition' in self.intermediate_results:
-                image_trace_id = self.intermediate_results['image_recognition']['trace_id']
-                all_trace_ids.insert(0, image_trace_id)  # 将图像识别放在最前面
+
             self._add_trace_record(
                 report_trace_id,
                 "Diagnostic_Reporter",
@@ -363,11 +298,7 @@ class CNA_Coordinator:
                     "intermediate_trace_ids": all_trace_ids
                 }
             }
-            
-            # 如果进行了图像识别，添加图像识别结果到响应中
-            if self.image_recognition_results:
-                response["image_recognition_results"] = self.image_recognition_results.get("data", {})
-            
+
             return response
             
         except Exception as e:

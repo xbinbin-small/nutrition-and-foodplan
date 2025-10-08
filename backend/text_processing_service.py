@@ -4,7 +4,7 @@
 """
 文本处理服务
 用于处理医疗文档文本，提取结构化数据
-支持Gemini和DeepSeek两种模型系列
+仅使用 DeepSeek 模型
 """
 
 import json
@@ -13,7 +13,6 @@ import logging
 import traceback
 from datetime import datetime
 import re
-import google.generativeai as genai
 from openai import OpenAI
 import os
 from dotenv import load_dotenv
@@ -23,7 +22,6 @@ load_dotenv(dotenv_path='../.env')
 load_dotenv(dotenv_path='../.env.local', override=True)
 
 # API Keys
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY")
 
 # 配置日志
@@ -37,20 +35,6 @@ logging.basicConfig(
 
 logger = logging.getLogger(__name__)
 
-def setup_gemini():
-    """配置Gemini API"""
-    try:
-        if not GEMINI_API_KEY:
-            logger.error("Gemini API密钥未配置")
-            raise ValueError("Gemini API密钥未配置")
-
-        genai.configure(api_key=GEMINI_API_KEY)
-        logger.info(f"使用Gemini API处理文本，API密钥前缀: {GEMINI_API_KEY[:10]}...")
-        return genai.GenerativeModel('gemini-2.5-flash')
-    except Exception as e:
-        logger.error(f"配置Gemini API失败: {e}")
-        raise
-
 def setup_deepseek():
     """配置DeepSeek API"""
     try:
@@ -63,94 +47,6 @@ def setup_deepseek():
     except Exception as e:
         logger.error(f"配置DeepSeek API失败: {e}")
         raise
-
-def extract_medical_data_from_text_gemini(text, model):
-    """使用Gemini从医疗文本中提取结构化数据"""
-
-    prompt = f"""
-你是一位经验丰富的医疗信息分析专家。请从以下医疗文本中提取结构化信息，并按照指定的JSON格式返回。
-
-医疗文本内容：
-{text}
-
-请提取以下信息并返回标准JSON格式：
-
-{{
-  "document_type": "文档类型（病历/检查报告/会诊记录/营养评估等）",
-  "patient_info": {{
-    "name": "患者姓名",
-    "age": "年龄",
-    "gender": "性别",
-    "height_cm": 身高（厘米，数值），
-    "weight_kg": 体重（公斤，数值），
-    "bmi": BMI值（数值）
-  }},
-  "diagnoses": [
-    {{
-      "type": "诊断类型",
-      "description": "诊断描述"
-    }}
-  ],
-  "symptoms_and_history": {{
-    "chief_complaint": "主诉",
-    "history_of_present_illness_summary": "现病史摘要"
-  }},
-  "lab_results": {{
-    "biochemistry": [
-      {{
-        "name": "检查项目名称",
-        "value": "检查数值",
-        "unit": "单位",
-        "interpretation": "异常标识（↑/↓/正常）"
-      }}
-    ],
-    "complete_blood_count": [
-      {{
-        "name": "检查项目名称",
-        "value": "检查数值",
-        "unit": "单位",
-        "interpretation": "异常标识（↑/↓/正常）"
-      }}
-    ],
-    "stool_routine": []
-  }},
-  "treatment_plan": {{
-    "summary": "治疗方案摘要",
-    "key_medications": ["主要药物列表"]
-  }},
-  "consultation_record": {{
-    "department": "会诊科室",
-    "purpose": "会诊目的",
-    "findings_and_conclusion": "会诊发现和结论",
-    "recommendations": "建议",
-    "NRS2002_score": NRS2002评分（数值），
-    "PES_statement_summary": "PES陈述摘要"
-  }}
-}}
-
-注意事项：
-1. 如果某些信息在文本中不存在，请设为null或空数组
-2. 数值类型的字段请提取纯数字，不要包含单位
-3. 对于检查结果，请识别异常标识（如↑表示偏高，↓表示偏低）
-4. 返回标准JSON格式，不要包含其他文字
-5. 确保JSON格式正确，可以被解析
-"""
-
-    try:
-        logger.info("调用Gemini API分析文本...")
-        response = model.generate_content(prompt)
-
-        if response.text:
-            logger.info(f"收到响应，长度: {len(response.text)}")
-            return parse_json_response(response.text)
-        else:
-            logger.error("Gemini API返回空响应")
-            return create_basic_structure()
-
-    except Exception as e:
-        logger.error(f"调用Gemini API失败: {e}")
-        logger.error(traceback.format_exc())
-        return create_basic_structure()
 
 def extract_medical_data_from_text_deepseek(text, client):
     """使用DeepSeek从医疗文本中提取结构化数据"""
@@ -305,7 +201,7 @@ def create_basic_structure():
 def main():
     """主函数"""
     try:
-        logger.info("开始文本处理")
+        logger.info("开始文本处理（使用DeepSeek）")
 
         # 从stdin读取输入
         input_data = sys.stdin.read()
@@ -315,7 +211,6 @@ def main():
         try:
             data = json.loads(input_data)
             text = data.get('text', '')
-            model_series = data.get('model_series', 'gemini')  # 默认使用Gemini
         except json.JSONDecodeError as e:
             logger.error(f"输入JSON解析失败: {e}")
             result = {
@@ -336,21 +231,16 @@ def main():
             print(json.dumps(result, ensure_ascii=False))
             return
 
-        # 根据选择的模型系列进行处理
-        if model_series == 'deepseek':
-            logger.info("使用DeepSeek模型系列")
-            client = setup_deepseek()
-            extracted_data = extract_medical_data_from_text_deepseek(text, client)
-        else:
-            logger.info("使用Gemini模型系列")
-            model = setup_gemini()
-            extracted_data = extract_medical_data_from_text_gemini(text, model)
+        # 使用DeepSeek处理文本
+        logger.info("使用DeepSeek模型系列")
+        client = setup_deepseek()
+        extracted_data = extract_medical_data_from_text_deepseek(text, client)
 
         # 返回结果
         result = {
             "success": True,
             "extracted_data": extracted_data,
-            "model_used": model_series,
+            "model_used": "deepseek",
             "processing_time": datetime.now().isoformat()
         }
 
