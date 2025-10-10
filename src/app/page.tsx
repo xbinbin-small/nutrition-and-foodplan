@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import ReportDisplay from "@/components/ReportDisplay";
 import StructuredTextForm from "@/components/StructuredTextForm";
 import { useAuth } from "@/contexts/AuthContext";
@@ -12,12 +13,33 @@ interface AssessmentResult {
 }
 
 export default function Home() {
-  const { user, logout } = useAuth();
+  const { user, logout, loading } = useAuth();
+  const router = useRouter();
+
+  // 路由保护：未登录用户重定向到登录页
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push('/login');
+    }
+  }, [user, loading, router]);
+
   const [patientData, setPatientData] = useState("");
   const [assessmentResult, setAssessmentResult] = useState<AssessmentResult | string>("");
   const [isLoading, setIsLoading] = useState(false);
   const [copySuccess, setCopySuccess] = useState("");
   const [isProcessingText, setIsProcessingText] = useState(false);
+
+  // 认证加载中或未登录时显示加载状态
+  if (loading || !user) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-gray-50">
+        <div className="text-center">
+          <div className="inline-block h-12 w-12 animate-spin rounded-full border-4 border-solid border-indigo-600 border-r-transparent"></div>
+          <p className="mt-4 text-gray-600">加载中...</p>
+        </div>
+      </div>
+    );
+  }
 
   // 处理文本录入
   const handleTextProcessing = async (formattedText: string) => {
