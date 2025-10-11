@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { spawn } from "child_process";
 import path from "path";
+import { getPythonCommand } from "@/lib/python-utils";
 
 export async function POST(request: NextRequest) {
   console.log("=== 接收文本处理请求 ===");
@@ -22,8 +23,12 @@ export async function POST(request: NextRequest) {
     const backendPath = path.join(process.cwd(), "backend");
     console.log("后端路径:", backendPath);
 
+    // 获取Python命令
+    const pythonCmd = getPythonCommand();
+    console.log("使用Python命令:", pythonCmd);
+
     // 创建Python子进程
-    const pythonProcess = spawn("python3", ["text_processing_service.py"], {
+    const pythonProcess = spawn(pythonCmd, ["text_processing_service.py"], {
       cwd: backendPath,
       stdio: ["pipe", "pipe", "pipe"],
     });

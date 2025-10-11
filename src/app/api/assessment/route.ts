@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { spawn } from 'child_process';
 import path from 'path';
+import { getPythonCommand } from '@/lib/python-utils';
 
 export async function POST(request: Request) {
   try {
@@ -15,7 +16,12 @@ export async function POST(request: Request) {
     }
 
     const backendPath = path.join(process.cwd(), 'backend');
-    const pythonProcess = spawn('python3', ['main.py'], { cwd: backendPath });
+
+    // 获取Python命令
+    const pythonCmd = getPythonCommand();
+    console.log("使用Python命令:", pythonCmd);
+
+    const pythonProcess = spawn(pythonCmd, ['main.py'], { cwd: backendPath });
 
     let reportData = '';
     let errorData = '';
