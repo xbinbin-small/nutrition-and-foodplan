@@ -1,0 +1,63 @@
+{
+  "patient_info": {
+    "name": "张三",
+    "gender": "男",
+    "age": 65,
+    "height_cm": 170,
+    "weight_kg": 52,
+    "usual_weight_kg": 65,
+    "weight_loss_duration_months": 3
+  },
+  "diagnoses": [
+    "胃癌术后"
+  ],
+  "chief_complaint": "进食差伴体重下降",
+  "present_illness": "术后食欲下降，进食约为平时一半。",
+  "past_history": "2型糖尿病病史10年。",
+  "physical_exam": {
+    "temperature": 36.7,
+    "blood_pressure": "128/80",
+    "pulse": 86,
+    "respiration": 18,
+    "general": "消瘦貌"
+  },
+  "dietary_info": {
+    "intake_percentage": 50,
+    "dietary_restrictions": [
+      "糖尿病饮食"
+    ],
+    "swallowing_difficulty": false
+  },
+  "lab_results": {
+    "biochemistry": [
+      {
+        "name": "白蛋白",
+        "value": 28,
+        "unit": "g/L"
+      },
+      {
+        "name": "前白蛋白",
+        "value": 150,
+        "unit": "mg/L"
+      },
+      {
+        "name": "C反应蛋白",
+        "value": 25,
+        "unit": "mg/L"
+      }
+    ],
+    "complete_blood_count": [
+      {
+        "name": "血红蛋白",
+        "value": 95,
+        "unit": "g/L"
+      },
+      {
+        "name": "淋巴细胞计数",
+        "value": 0.9,
+        "unit": "×10^9/L"
+      }
+    ]
+  },
+  "NRS2002_score": 5
+}

@@ -37,3 +37,6 @@ venv/
 ENV/
 env/
 /temp/
+
+# Local data
+data/users.json

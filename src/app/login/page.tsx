@@ -11,7 +11,7 @@ import { useAuth } from '@/contexts/AuthContext';
 
 export default function LoginPage() {
   const router = useRouter();
-  const { user, loading } = useAuth();
+  const { user, loading, login } = useAuth();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -30,26 +30,13 @@ export default function LoginPage() {
     setIsLoading(true);
 
     try {
-      const response = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ username, password }),
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        // 登录成功，重定向到主页
-        router.push('/');
-        router.refresh();
-      } else {
-        setError(data.error || '登录失败');
-      }
+      await login(username, password);
     } catch (error) {
-      console.error('登录错误:', error);
-      setError('网络错误，请稍后重试');
+      if (error instanceof Error) {
+        setError(error.message);
+      } else {
+        setError('网络错误，请稍后重试');
+      }
     } finally {
       setIsLoading(false);
     }

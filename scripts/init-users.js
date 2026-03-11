@@ -8,7 +8,8 @@ const fs = require('fs');
 const path = require('path');
 
 async function initUsers() {
-  const usersFilePath = path.join(__dirname, '..', 'backend', 'users.json');
+  const usersFilePath = path.join(__dirname, '..', 'data', 'users.json');
+  fs.mkdirSync(path.dirname(usersFilePath), { recursive: true });
 
   // 检查用户文件是否已有用户
   let users = [];

@@ -6,16 +6,13 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-// 需要保护的路由路径
-const protectedPaths = [
-  '/',
-  '/assessment',
-  '/api/assessment',
-  '/api/process-text',
-];
-
 // 公开路径（不需要认证）
-const publicPaths = ['/login', '/api/auth/login', '/api/auth/logout'];
+const publicPaths = [
+  '/login',
+  '/api/auth/login',
+  '/api/auth/logout',
+  '/api/health',
+];
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -25,13 +22,8 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // 检查是否是受保护的路径
-  const isProtectedPath = protectedPaths.some(path => {
-    if (path === '/') {
-      return pathname === '/';
-    }
-    return pathname.startsWith(path);
-  });
+  // 页面默认保护（登录页除外）；API默认保护（auth与health除外）
+  const isProtectedPath = pathname === '/' || pathname.startsWith('/api/');
 
   if (!isProtectedPath) {
     return NextResponse.next();

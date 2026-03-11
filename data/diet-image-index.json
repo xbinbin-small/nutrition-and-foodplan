@@ -1,0 +1,86 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-03-03T10:30:00+08:00",
+  "images": [
+    {
+      "image_id": "IMG-FOOD-RICE-COOKED-001-A",
+      "recipe_id": "RCP-FOOD-RICE-COOKED-001",
+      "file": "/diet-images/IMG-FOOD-RICE-COOKED-001-A.jpg",
+      "portion_label": "米饭示意份A",
+      "portion_weight_g": 150,
+      "tags": ["主食", "米饭", "午餐"],
+      "status": "active",
+      "source": "self-shot",
+      "verified_at": "2026-03-03",
+      "shooting_ref": {
+        "plate_diameter_cm": 12,
+        "angle": "45deg"
+      },
+      "notes": "用于匹配“米饭（熟）”的单食物推荐。"
+    },
+    {
+      "image_id": "IMG-FOOD-CHICKEN-BREAST-COOKED-001-A",
+      "recipe_id": "RCP-FOOD-CHICKEN-BREAST-COOKED-001",
+      "file": "/diet-images/IMG-FOOD-CHICKEN-BREAST-COOKED-001-A.jpg",
+      "portion_label": "鸡胸肉示意份A",
+      "portion_weight_g": 80,
+      "tags": ["优质蛋白", "鸡肉", "午餐"],
+      "status": "active",
+      "source": "self-shot",
+      "verified_at": "2026-03-03",
+      "shooting_ref": {
+        "plate_diameter_cm": 22,
+        "angle": "45deg"
+      },
+      "notes": "用于匹配“鸡胸肉（熟）”。"
+    },
+    {
+      "image_id": "IMG-FOOD-FISH-STEAMED-001-A",
+      "recipe_id": "RCP-FOOD-FISH-STEAMED-001",
+      "file": "/diet-images/IMG-FOOD-FISH-STEAMED-001-A.jpg",
+      "portion_label": "清蒸鱼示意份A",
+      "portion_weight_g": 90,
+      "tags": ["优质蛋白", "鱼", "晚餐"],
+      "status": "active",
+      "source": "self-shot",
+      "verified_at": "2026-03-03",
+      "shooting_ref": {
+        "plate_diameter_cm": 20,
+        "angle": "45deg"
+      },
+      "notes": "用于匹配“清蒸鱼（熟）”。"
+    },
+    {
+      "image_id": "IMG-FOOD-YOGURT-GREEK-001-A",
+      "recipe_id": "RCP-FOOD-YOGURT-GREEK-001",
+      "file": "/diet-images/IMG-FOOD-YOGURT-GREEK-001-A.jpg",
+      "portion_label": "酸奶示意份A",
+      "portion_weight_g": 150,
+      "tags": ["加餐", "酸奶", "无糖"],
+      "status": "active",
+      "source": "self-shot",
+      "verified_at": "2026-03-03",
+      "shooting_ref": {
+        "plate_diameter_cm": 12,
+        "angle": "45deg"
+      },
+      "notes": "用于匹配“无糖希腊酸奶”。"
+    },
+    {
+      "image_id": "IMG-FOOD-BROCCOLI-COOKED-001-A",
+      "recipe_id": "RCP-FOOD-BROCCOLI-COOKED-001",
+      "file": "/diet-images/IMG-FOOD-BROCCOLI-COOKED-001-A.jpg",
+      "portion_label": "西兰花示意份A",
+      "portion_weight_g": 100,
+      "tags": ["蔬菜", "西兰花", "午餐"],
+      "status": "active",
+      "source": "self-shot",
+      "verified_at": "2026-03-03",
+      "shooting_ref": {
+        "plate_diameter_cm": 18,
+        "angle": "45deg"
+      },
+      "notes": "用于匹配“西兰花（熟）”。"
+    }
+  ]
+}

@@ -34,7 +34,47 @@ export interface UserPayload {
  * 获取用户文件路径
  */
 function getUsersFilePath(): string {
-  return path.join(process.cwd(), 'backend', 'users.json');
+  return path.join(process.cwd(), 'data', 'users.json');
+}
+
+/**
+ * 返回内置默认用户（首次启动自动写入）
+ */
+function getDefaultUsers(): User[] {
+  const now = new Date().toISOString();
+
+  return [
+    {
+      id: '1',
+      username: 'admin',
+      password: bcrypt.hashSync('admin123', 10),
+      role: 'admin',
+      name: '系统管理员',
+      email: 'admin@cna.com',
+      createdAt: now,
+    },
+    {
+      id: '2',
+      username: 'doctor',
+      password: bcrypt.hashSync('doctor123', 10),
+      role: 'user',
+      name: '医生用户',
+      email: 'doctor@cna.com',
+      createdAt: now,
+    },
+  ];
+}
+
+/**
+ * 确保用户文件存在（避免部署后因缺少文件导致无法登录）
+ */
+function ensureUsersFile(filePath: string): void {
+  if (fs.existsSync(filePath)) {
+    return;
+  }
+
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(filePath, JSON.stringify(getDefaultUsers(), null, 2), 'utf-8');
 }
 
 /**
@@ -43,6 +83,7 @@ function getUsersFilePath(): string {
 export function getUsers(): User[] {
   try {
     const filePath = getUsersFilePath();
+    ensureUsersFile(filePath);
     const content = fs.readFileSync(filePath, 'utf-8');
     return JSON.parse(content);
   } catch (error) {
@@ -69,7 +110,7 @@ export async function verifyPassword(password: string, hashedPassword: string): 
 /**
  * 生成JWT令牌
  */
-export function generateToken(user: User): string {
+export function generateToken(user: UserPayload | User): string {
   const payload: UserPayload = {
     id: user.id,
     username: user.username,

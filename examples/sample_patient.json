@@ -1,0 +1,47 @@
+{
+  "patient_info": {
+    "name": "张三",
+    "gender": "男",
+    "age": 65,
+    "height_cm": 170,
+    "weight_kg": 52,
+    "bmi": 18.0,
+    "usual_weight_kg": 65,
+    "weight_loss_duration_months": 3
+  },
+  "diagnoses": [
+    "胃癌术后",
+    "2型糖尿病",
+    "高血压"
+  ],
+  "chief_complaint": "胃癌术后3周，进食差，体重下降13kg",
+  "present_illness": "患者3周前行胃癌根治术（远端胃切除+D2淋巴结清扫），术后恢复一般。近1周出现明显食欲下降，每餐进食量不足100ml，伴恶心、腹胀。3个月内体重由65kg降至52kg，下降20%。",
+  "past_history": "2型糖尿病病史10年，目前口服二甲双胍控制；高血压病史5年，服用氨氯地平",
+  "physical_exam": {
+    "temperature": 36.8,
+    "blood_pressure": "128/82",
+    "pulse": 88,
+    "respiration": 18,
+    "general": "神志清楚，精神差，消瘦貌，皮肤弹性减退",
+    "abdomen": "腹部平软，上腹部可见手术瘢痕，无明显压痛"
+  },
+  "lab_results": {
+    "biochemistry": [
+      { "name": "白蛋白", "value": 28, "unit": "g/L", "interpretation": "偏低" },
+      { "name": "前白蛋白", "value": 120, "unit": "mg/L", "interpretation": "偏低" },
+      { "name": "总蛋白", "value": 55, "unit": "g/L", "interpretation": "偏低" },
+      { "name": "C反应蛋白", "value": 35, "unit": "mg/L", "interpretation": "偏高" },
+      { "name": "血糖", "value": 8.5, "unit": "mmol/L", "interpretation": "偏高" }
+    ],
+    "complete_blood_count": [
+      { "name": "血红蛋白", "value": 95, "unit": "g/L", "interpretation": "偏低" },
+      { "name": "淋巴细胞计数", "value": 0.9, "unit": "×10^9/L", "interpretation": "偏低" }
+    ]
+  },
+  "dietary_info": {
+    "intake_percentage": 50,
+    "dietary_restrictions": ["糖尿病饮食"],
+    "swallowing_difficulty": false
+  },
+  "NRS2002_score": 5
+}

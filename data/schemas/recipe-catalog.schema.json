@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nutrition-assessment.local/schemas/recipe-catalog.schema.json",
+  "title": "Recipe Catalog",
+  "type": "object",
+  "required": ["version", "updated_at", "recipes"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recipes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "recipe_id",
+          "name",
+          "meal_slot",
+          "portion",
+          "ingredients",
+          "tags"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "recipe_id": {
+            "type": "string",
+            "pattern": "^RCP-[A-Z0-9-]{3,}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "composition_food_id": {
+            "type": "string",
+            "pattern": "^FCB-[A-Z0-9-]{3,}$"
+          },
+          "meal_slot": {
+            "type": "string",
+            "enum": ["breakfast", "lunch", "dinner", "snack"]
+          },
+          "tags": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "portion": {
+            "type": "object",
+            "required": ["raw_weight_g", "cooked_weight_g"],
+            "additionalProperties": false,
+            "properties": {
+              "raw_weight_g": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "cooked_weight_g": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "ingredients": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["name", "raw_weight_g", "food_group"],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "raw_weight_g": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "edible_weight_g": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "food_group": {
+                  "type": "string",
+                  "enum": ["protein", "carb", "fat", "vegetable", "fruit", "other"]
+                }
+              }
+            }
+          },
+          "contraindications": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

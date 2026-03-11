@@ -4,7 +4,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
-import { authenticateUser, generateToken, findUserByUsername } from '@/lib/auth';
+import { authenticateUser, generateToken } from '@/lib/auth';
 import { serialize } from 'cookie';
 
 export async function POST(request: NextRequest) {
@@ -30,16 +30,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 生成JWT令牌
-    const fullUser = findUserByUsername(username);
-    if (!fullUser) {
-      return NextResponse.json(
-        { error: '用户不存在' },
-        { status: 401 }
-      );
-    }
-
-    const token = generateToken(fullUser);
+    const token = generateToken(user);
 
     // 设置Cookie（HttpOnly, Secure in production）
     const cookie = serialize('auth-token', token, {
@@ -54,7 +45,6 @@ export async function POST(request: NextRequest) {
     const response = NextResponse.json({
       success: true,
       user,
-      token,
       message: '登录成功',
     });
 

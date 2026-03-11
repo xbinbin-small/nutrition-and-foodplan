@@ -1,0 +1,71 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-03-03T10:30:00+08:00",
+  "recipes": [
+    {
+      "recipe_id": "RCP-FOOD-RICE-COOKED-001",
+      "name": "米饭（熟）",
+      "composition_food_id": "FCB-RICE-STEAMED-001",
+      "meal_slot": "lunch",
+      "tags": ["主食", "米饭", "碳水"],
+      "portion": {
+        "raw_weight_g": 150,
+        "cooked_weight_g": 150
+      },
+      "ingredients": [{ "name": "米饭（熟）", "raw_weight_g": 150, "food_group": "carb" }],
+      "notes": "按单个食物建立索引。portion.cooked_weight_g 代表图片中的示意份量（克）。"
+    },
+    {
+      "recipe_id": "RCP-FOOD-CHICKEN-BREAST-COOKED-001",
+      "name": "鸡胸肉（熟）",
+      "composition_food_id": "FCB-CHICKEN-BREAST-001",
+      "meal_slot": "lunch",
+      "tags": ["优质蛋白", "鸡肉", "高蛋白"],
+      "portion": {
+        "raw_weight_g": 100,
+        "cooked_weight_g": 80
+      },
+      "ingredients": [{ "name": "鸡胸肉", "raw_weight_g": 100, "food_group": "protein" }],
+      "notes": "raw_weight_g 为生重参考，cooked_weight_g 为图片示意熟重（克）。"
+    },
+    {
+      "recipe_id": "RCP-FOOD-FISH-STEAMED-001",
+      "name": "清蒸鱼（熟）",
+      "composition_food_id": "FCB-COD-001",
+      "meal_slot": "dinner",
+      "tags": ["优质蛋白", "鱼", "清淡"],
+      "portion": {
+        "raw_weight_g": 120,
+        "cooked_weight_g": 90
+      },
+      "ingredients": [{ "name": "鱼肉", "raw_weight_g": 120, "food_group": "protein" }],
+      "notes": "按鱼类可替换（鳕鱼/鲈鱼/龙利鱼等），以熟重为准。"
+    },
+    {
+      "recipe_id": "RCP-FOOD-YOGURT-GREEK-001",
+      "name": "无糖希腊酸奶",
+      "composition_food_id": "FCB-YOGURT-HIGH-PROTEIN-001",
+      "meal_slot": "snack",
+      "tags": ["加餐", "高蛋白", "无糖"],
+      "portion": {
+        "raw_weight_g": 150,
+        "cooked_weight_g": 150
+      },
+      "ingredients": [{ "name": "无糖希腊酸奶", "raw_weight_g": 150, "food_group": "protein" }],
+      "notes": "加餐常用。若使用普通酸奶需留意含糖量。"
+    },
+    {
+      "recipe_id": "RCP-FOOD-BROCCOLI-COOKED-001",
+      "name": "西兰花（熟）",
+      "composition_food_id": "FCB-BROCCOLI-001",
+      "meal_slot": "lunch",
+      "tags": ["蔬菜", "低能量密度"],
+      "portion": {
+        "raw_weight_g": 150,
+        "cooked_weight_g": 100
+      },
+      "ingredients": [{ "name": "西兰花", "raw_weight_g": 150, "food_group": "vegetable" }],
+      "notes": "蔬菜以熟重为图片示意份量。"
+    }
+  ]
+}

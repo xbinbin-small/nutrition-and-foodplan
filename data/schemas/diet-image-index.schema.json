@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nutrition-assessment.local/schemas/diet-image-index.schema.json",
+  "title": "Diet Image Index",
+  "type": "object",
+  "required": ["version", "updated_at", "images"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "image_id",
+          "recipe_id",
+          "file",
+          "portion_weight_g",
+          "tags",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "image_id": {
+            "type": "string",
+            "pattern": "^IMG-[A-Z0-9-]{3,}$"
+          },
+          "recipe_id": {
+            "type": "string",
+            "pattern": "^RCP-[A-Z0-9-]{3,}$"
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^/diet-images/.+\\.(jpg|jpeg|png|webp)$"
+          },
+          "portion_label": {
+            "type": "string"
+          },
+          "portion_weight_g": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "tags": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": ["active", "archived"]
+          },
+          "source": {
+            "type": "string"
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "shooting_ref": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "plate_diameter_cm": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "angle": {
+                "type": "string"
+              }
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

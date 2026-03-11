@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nutrition-assessment.local/schemas/clinic-food-composition-base.schema.json",
+  "title": "Clinic Food Composition Base",
+  "type": "object",
+  "required": ["version", "updated_at", "source", "foods"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "object",
+      "required": ["repository", "dataset_folder", "dataset_note"],
+      "additionalProperties": false,
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_folder": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "foods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "food_id",
+          "display_name",
+          "source_file",
+          "source_food_code",
+          "source_food_name",
+          "basis",
+          "edible_percent",
+          "nutrients_per_100g"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "food_id": {
+            "type": "string",
+            "pattern": "^FCB-[A-Z0-9-]{3,}$"
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_food_code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_food_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "basis": {
+            "type": "string",
+            "const": "per_100g_edible_portion"
+          },
+          "edible_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "nutrients_per_100g": {
+            "type": "object",
+            "required": ["energy_kcal", "protein_g", "fat_g", "carb_g"],
+            "additionalProperties": false,
+            "properties": {
+              "energy_kcal": {
+                "type": ["number", "null"]
+              },
+              "protein_g": {
+                "type": ["number", "null"]
+              },
+              "fat_g": {
+                "type": ["number", "null"]
+              },
+              "carb_g": {
+                "type": ["number", "null"]
+              },
+              "dietary_fiber_g": {
+                "type": ["number", "null"]
+              },
+              "cholesterol_mg": {
+                "type": ["number", "null"]
+              },
+              "calcium_mg": {
+                "type": ["number", "null"]
+              },
+              "phosphorus_mg": {
+                "type": ["number", "null"]
+              },
+              "potassium_mg": {
+                "type": ["number", "null"]
+              },
+              "sodium_mg": {
+                "type": ["number", "null"]
+              },
+              "magnesium_mg": {
+                "type": ["number", "null"]
+              },
+              "iron_mg": {
+                "type": ["number", "null"]
+              },
+              "zinc_mg": {
+                "type": ["number", "null"]
+              },
+              "selenium_ug": {
+                "type": ["number", "null"]
+              },
+              "vitamin_c_mg": {
+                "type": ["number", "null"]
+              }
+            }
+          },
+          "remark": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

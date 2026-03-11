@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
-import { exec } from 'child_process';
-import { promisify } from 'util';
+import fs from 'fs';
+import path from 'path';
 
-const execAsync = promisify(exec);
+export const dynamic = 'force-dynamic';
 
 /**
  * 健康检查端点
@@ -10,27 +10,23 @@ const execAsync = promisify(exec);
  */
 export async function GET() {
   try {
-    // 检查Python环境
-    const { stdout: pythonVersion } = await execAsync('python3 --version');
-
-    // 检查关键环境变量
-    const hasGeminiKey = !!process.env.GEMINI_API_KEY;
+    const usersPath = path.join(process.cwd(), 'data', 'users.json');
+    const usersReady = fs.existsSync(usersPath);
 
     const health = {
-      status: 'healthy',
+      status: usersReady ? 'healthy' : 'degraded',
       timestamp: new Date().toISOString(),
-      environment: {
+      runtime: {
         nodeVersion: process.version,
-        pythonVersion: pythonVersion.trim(),
         platform: process.platform,
       },
-      configuration: {
-        geminiConfigured: hasGeminiKey,
-        deepseekConfigured: !!process.env.DEEPSEEK_API_KEY,
-      }
+      storage: {
+        usersFile: usersPath,
+        usersReady,
+      },
     };
 
-    return NextResponse.json(health, { status: 200 });
+    return NextResponse.json(health, { status: usersReady ? 200 : 206 });
   } catch (error) {
     return NextResponse.json(
       {

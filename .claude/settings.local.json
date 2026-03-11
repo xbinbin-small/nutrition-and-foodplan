@@ -9,14 +9,18 @@
       "Bash(node:*)",
       "Bash(npm:*)",
       "Bash(cat:*)",
-      "Read(//Users/binmacbook/Desktop/**)",
       "Bash(grep:*)",
       "Bash(pip freeze)",
       "Bash(chmod:*)",
       "Bash(ls:*)",
+      "Bash(mkdir:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
-      "Bash(git push:*)"
+      "Bash(git push:*)",
+      "Read(//Users/binmacbook/Desktop/**)",
+      "Read(//Users/binmacbook/nutrition-assessments/**)",
+      "Write(//Users/binmacbook/nutrition-assessments/**)",
+      "SlashCommand(/nutrition-assessment)"
     ],
     "deny": [],
     "ask": []
